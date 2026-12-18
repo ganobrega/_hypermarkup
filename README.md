@@ -1,4 +1,4 @@
-# hashi-v2 (_hypermarkup)
+# _hypermarkup
 
 Native HTML engine: the HTML you write is the HTML you ship. There is no build step, no `dist/` and no template placeholders.
 

@@ -354,7 +354,7 @@ Com Rust, a regra "sem dependências" do hashi v1 continua viável:
 
 | # | Decisão | Opções |
 |---|---|---|
-| **D1′** | Linguagem | **Rust** (direção indicada) |
-| **D2′** | Sintaxe | Diretivas legíveis estilo sniplicity/_hyperscript (`copy nav from …` / `end nav`) **ou** marcadores neutros (`@region id` / `@end id`) **ou** ambos (diretivas são regiões com verbo) |
-| **D10** | Nome do repo e do binário | Manter `hashi-v2` com binário `hypermarkup`/`hm`, ou renomear o repo para `hypermarkup` |
-| **D11** | `set`/variáveis | Fora, ou apenas na forma de região (11.2) |
+| **D1′** | Linguagem | ✅ **Rust** |
+| **D2′** | Sintaxe | ✅ **As duas, num modelo único.** Toda diretiva é uma região. `<!-- @region id -->`…`<!-- @end id -->` é a forma neutra, sem verbo, para edição manual e por agentes. `<!-- copy nav from partials/nav.html -->`…`<!-- end nav -->` é uma região com verbo, mantida pelo `sync`. Lexer, validação, edição e live reload tratam as duas formas da mesma maneira |
+| **D10** | Nome do repo e do binário | ✅ Repo renomeado para **`_hypermarkup`**. O nome do binário e do crate continua em aberto (`hypermarkup` ou `hm`) |
+| **D11** | `set`/variáveis | ⏸️ Adiado. Será decidido depois, fora do MVP |
