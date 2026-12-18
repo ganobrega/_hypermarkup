@@ -1,61 +1,98 @@
-# _hypermarkup
+<div align="center">
+  <h1>_hypermarkup</h1>
 
-Native HTML engine: the HTML you write is the HTML you ship. There is no build step, no `dist/` and no template placeholders.
+  <p>The HTML you write is the HTML you ship</p>
+</div>
 
-HTML comments mark editable regions. Tools and AI agents edit those regions in place and leave every other byte of the file untouched. A local dev server reloads the browser when files change.
+<div align="center">
+  <!-- Stability -->
+  <img src="https://badgen.net/badge/stability/experimental/orange" alt="Stability: experimental" />
+  <!-- Rust -->
+  <img src="https://badgen.net/badge/rust/1.98/b7410e?icon=rust" alt="Rust 1.98" />
+  <!-- Dependencies -->
+  <img src="https://badgen.net/badge/dependencies/none/green" alt="Dependencies: none" />
+  <!-- License -->
+  <a href="LICENSE">
+    <img src="https://badgen.net/github/license/ganobrega/_hypermarkup" alt="License" />
+  </a>
+  <!-- Last commit -->
+  <a href="https://github.com/ganobrega/_hypermarkup/commits/main">
+    <img src="https://badgen.net/github/last-commit/ganobrega/_hypermarkup/main?icon=github" alt="Last commit" />
+  </a>
+  <!-- Stars -->
+  <a href="https://github.com/ganobrega/_hypermarkup/stargazers">
+    <img src="https://badgen.net/github/stars/ganobrega/_hypermarkup?icon=github" alt="Stars" />
+  </a>
+  <!-- Open issues -->
+  <a href="https://github.com/ganobrega/_hypermarkup/issues">
+    <img src="https://badgen.net/github/open-issues/ganobrega/_hypermarkup" alt="Open issues" />
+  </a>
+  <!-- Security issues (open issues labeled "security") -->
+  <a href="https://github.com/ganobrega/_hypermarkup/issues?q=is%3Aissue+is%3Aopen+label%3Asecurity">
+    <img src="https://badgen.net/github/label-issues/ganobrega/_hypermarkup/security/open?label=security%20issues" alt="Open security issues" />
+  </a>
+</div>
 
-Status: **Stage 2.** The region engine and its CLI work. There is no dev server or live reload yet. Design notes are in [docs/stage-1-research.md](docs/stage-1-research.md) and [docs/stage-2.md](docs/stage-2.md).
+## Features
 
-## Regions
+- 🌐 Native HTML
+- ⚡ No build step
+- 🧩 Editable regions
+- 🔍 Change previews
+- 🛡️ Conflict detection
+- 🤖 JSON output
+- 📦 Zero dependencies
+- ~~🧱 Native Web Components~~ `WIP`
+- ~~🖥️ Local dev server~~ `WIP`
+- ~~⚡ Live reload~~ `WIP`
+- ~~🔄 Sync shared sections~~ `WIP`
+- ~~🧠 MCP server for AI agents~~ `WIP`
 
-Mark a region with two comments. The page stays plain HTML, and it is the file you serve:
+## Why should I use this?
+
+No build step, no `dist/`, no templates. Your pages stay plain HTML, and the file in the repository is the file you serve.
+
+HTML comments mark editable regions. People, tools and AI agents edit a region in place, and every other byte of the file stays exactly as it was: indentation, line endings, everything. Git diffs show only what really changed.
 
 ```html
-<!-- @region header -->
-<header><h1>Old title</h1></header>
-<!-- @end header -->
-
-<!-- copy nav from partials/nav.html -->
-<nav>…</nav>
-<!-- end nav -->
+<!-- @region hero -->
+<h1>Software Engineering</h1>
+<!-- @end hero -->
 ```
 
-`<!-- @region:header:start -->` and `<!-- @region:header:end -->` also work. Regions may nest but not cross, and an id is unique within a file. Markers inside `<script>`, `<style>`, `<textarea>`, `<title>` or attribute values are not markers.
+**I hope you enjoy!**
 
-## Usage
+## Quick Start
 
-```sh
-cargo install --path .
+First, install **_hypermarkup** with [mise](https://mise.jdx.dev):
 
-hypermarkup regions                       # list the regions of every .html file here
-hypermarkup get index.html#header         # print a region's content, byte for byte
-printf '<h1>New</h1>' | hypermarkup set index.html#header --dry-run # show the diff
-printf '<h1>New</h1>' | hypermarkup set index.html#header           # write it
-hypermarkup check                         # validate markers (CI, pre-commit)
+`mise use -g cargo:https://github.com/ganobrega/_hypermarkup@branch:main`
+
+Or with cargo:
+
+`cargo install --git https://github.com/ganobrega/_hypermarkup`
+
+Then, in a folder with HTML files:
+
+```bash
+$ hypermarkup regions
+$ printf '<h1>Hello</h1>' | hypermarkup set index.html#hero --dry-run
+$ printf '<h1>Hello</h1>' | hypermarkup set index.html#hero
+$ hypermarkup check
 ```
 
-`set` changes only the bytes between the two markers: BOM, line endings, indentation and everything else stay as they were. It writes atomically, and it refuses content that would break the markers. With `--expect HASH` (the region's sha256, from `regions` or `get --json`), it refuses to overwrite a region that changed since it was read. Every command takes `--json` for scripts and AI agents.
+## Documentation
 
-Exit status: 0 ok, 1 problems or conflict, 2 usage or I/O error.
+- [playground/](playground/README.md): a sample site to try every command
+- [How it works and why](docs/README.md)
+- [docs/](docs/): design notes and decisions for each stage
+- [AGENTS.md](AGENTS.md): instructions for coding agents (Codex, Claude Code)
 
-To try it on a sample site with tricky cases (BOM, CRLF, fake markers, broken files), see [playground/](playground/README.md).
+## Inspired by
 
-## Development
-
-The Rust version and the tasks live in [`mise.toml`](mise.toml):
-
-```sh
-mise run ci          # fmt check + clippy + unit, end-to-end and property tests
-mise run install     # install the hypermarkup binary
-mise tasks           # list every task
-```
-
-Without mise, use `cargo test` and `cargo clippy --all-targets -- -D warnings`.
-
-No dependencies: only the Rust standard library. Instructions for coding agents (Codex, Claude Code) are in [AGENTS.md](AGENTS.md).
-
-Successor of `hashi-html`, an earlier, unpublished Rust tool that fills shared blocks between HTML comment markers in place.
+- [_hyperscript](https://hyperscript.org): readable, almost-English instructions that live right next to what they act on
+- [sniplicity](https://github.com/davebalmer/sniplicity): snippets and directives written as plain HTML comments
 
 ## License
 
-[MIT](LICENSE)
+MIT © [ganobrega](https://github.com/ganobrega)
