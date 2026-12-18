@@ -4,7 +4,7 @@ Native HTML engine: the HTML you write is the HTML you ship. There is no build s
 
 HTML comments mark editable regions. Tools and AI agents edit those regions in place and leave every other byte of the file untouched. A local dev server reloads the browser when files change.
 
-Status: **Etapa 2.** The region engine and its CLI work. There is no dev server or live reload yet. Design notes are in [docs/etapa-1-pesquisa.md](docs/etapa-1-pesquisa.md) and [docs/etapa-2.md](docs/etapa-2.md).
+Status: **Stage 2.** The region engine and its CLI work. There is no dev server or live reload yet. Design notes are in [docs/stage-1-research.md](docs/stage-1-research.md) and [docs/stage-2.md](docs/stage-2.md).
 
 ## Regions
 
@@ -38,14 +38,21 @@ hypermarkup check                         # validate markers (CI, pre-commit)
 
 Exit status: 0 ok, 1 problems or conflict, 2 usage or I/O error.
 
+To try it on a sample site with tricky cases (BOM, CRLF, fake markers, broken files), see [playground/](playground/README.md).
+
 ## Development
 
+The Rust version and the tasks live in [`mise.toml`](mise.toml):
+
 ```sh
-cargo test                          # unit, end-to-end and property tests
-cargo clippy --all-targets -- -D warnings
+mise run ci          # fmt check + clippy + unit, end-to-end and property tests
+mise run install     # install the hypermarkup binary
+mise tasks           # list every task
 ```
 
-No dependencies: only the Rust standard library.
+Without mise, use `cargo test` and `cargo clippy --all-targets -- -D warnings`.
+
+No dependencies: only the Rust standard library. Instructions for coding agents (Codex, Claude Code) are in [AGENTS.md](AGENTS.md).
 
 Successor of `hashi-html`, an earlier, unpublished Rust tool that fills shared blocks between HTML comment markers in place.
 

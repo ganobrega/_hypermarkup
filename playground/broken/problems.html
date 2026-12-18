@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <!-- Each block below has a problem that `hypermarkup check` must report. -->
+
+  <!-- @region never-closed -->
+  <p>This region has no @end.</p>
+
+  <!-- @end orphan -->
+
+  <!-- @region a -->
+  <!-- @region b -->
+  <!-- @end a -->
+  <!-- @end b -->
+
+  <!-- @region duplicated --><!-- @end duplicated -->
+  <!-- @region duplicated --><!-- @end duplicated -->
+
+  <!-- @region invalid! -->
+  <!-- @regions typo -->
+</body>
+</html>

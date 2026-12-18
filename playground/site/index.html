@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Playground <!-- @region not-a-region --> _hypermarkup</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+  <site-header>
+    <!-- @region header -->
+    <header>
+      <strong>Nobrega.Tech</strong>
+      <!-- copy nav from partials/nav.html -->
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="blog/post.html">Blog</a>
+        <a href="about.html">About</a>
+      </nav>
+      <!-- end nav -->
+    </header>
+    <!-- @end header -->
+  </site-header>
+
+  <main>
+    <!-- @region hero -->
+    <h1>Software Engineering</h1>
+    <p>The page's original content.</p>
+    <!-- @end hero -->
+
+    <!-- An ordinary comment: not a marker. -->
+    <!-- end of hero section -->
+
+    <section>
+      <h2>Projects</h2>
+      <!-- @region projects -->
+      <ul>
+        <li>_hypermarkup</li>
+        <li>titlefx</li>
+      </ul>
+      <!-- @end projects -->
+    </section>
+
+    <p title="<!-- @region fake-in-attribute -->">Hover here.</p>
+  </main>
+
+  <!-- @region:footer:start -->
+  <footer>
+    <p>© 2026 Nobrega.Tech</p>
+  </footer>
+  <!-- @region:footer:end -->
+
+  <script>
+    // This text looks like a marker, but it is inside <script>:
+    const example = "<!-- @region fake-in-script --> ... <!-- @end fake-in-script -->";
+  </script>
+</body>
+</html>

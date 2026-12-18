@@ -180,6 +180,30 @@ fn check_reports_problems_with_line_numbers() {
     );
 }
 
+/// The playground is documentation people run by hand: keep it honest.
+#[test]
+fn playground_matches_its_readme() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("playground");
+
+    let site = run(&root, &["check", "site", "--json"], b"");
+    assert_eq!(site.code, 0, "{}", site.stdout);
+    assert!(site.stdout.contains("\"regions\":9"), "{}", site.stdout);
+
+    let broken = run(&root, &["check", "broken", "--json"], b"");
+    assert_eq!(broken.code, 1);
+    assert_eq!(broken.stdout.matches("\"message\"").count(), 6, "{}", broken.stdout);
+
+    let regions = run(&root, &["regions", "site/index.html", "--json"], b"");
+    assert!(
+        !regions.stdout.contains("fake-in"),
+        "a fake marker was taken as a region"
+    );
+    assert!(
+        !regions.stdout.contains("not-a-region"),
+        "a marker inside <title> was taken as a region"
+    );
+}
+
 #[test]
 fn usage_errors_exit_2() {
     let dir = Dir::new("usage");

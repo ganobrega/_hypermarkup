@@ -1,0 +1,34 @@
+[tools]
+rust = { version = "1.98", components = "clippy,rustfmt" }
+
+[tasks.test]
+description = "Unit, end-to-end and property tests"
+run = "cargo test"
+
+[tasks.lint]
+description = "Clippy with warnings as errors"
+run = "cargo clippy --all-targets -- -D warnings"
+
+[tasks.fmt]
+description = "Format the code"
+run = "cargo fmt"
+
+[tasks."fmt:check"]
+description = "Fail if the code is not formatted"
+run = "cargo fmt --check"
+
+[tasks.ci]
+description = "Everything that must pass before a commit"
+depends = ["fmt:check", "lint", "test"]
+
+[tasks.build]
+description = "Release build (target/release/hypermarkup)"
+run = "cargo build --release"
+
+[tasks.install]
+description = "Install the hypermarkup binary (used by the playground)"
+run = "cargo install --path ."
+
+[tasks.playground]
+description = "Undo manual test edits in playground/"
+run = "git restore playground/"
