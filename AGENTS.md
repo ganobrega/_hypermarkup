@@ -90,6 +90,6 @@ For each stage, write `docs/stage-N.md` (goal, decisions, alternatives considere
 ## Git
 
 - **Identity:** the repository has `user.name ganobrega` and `user.email gnobrega.contato@gmail.com` in its local config. Do not change it and do not use the global identity.
-- **Push:** over HTTPS, with `gh` logged in as `ganobrega`. If a push is denied to `nobrega-tech`, the active `gh` account is wrong: ask the user to run `gh auth switch`.
+- **Push:** over HTTPS. The repository's local credential helper always uses the `ganobrega` token from `gh` (`gh auth token -u ganobrega`), whatever `gh` account is active, so do not switch accounts. If a push still fails, `gh` has lost the `ganobrega` login: ask the user to run `gh auth login`.
 - **Commit messages:** Conventional Commits (`feat:`, `fix:`, `docs:`…), in English.
 - **When:** commit and push only when the user asks. Never force-push without an explicit request.
